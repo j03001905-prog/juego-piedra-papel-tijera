@@ -5,19 +5,34 @@ import random
 
 print("Bienvenido a Piedra, Papel o Tijera")
 
-print("1. Piedra")
-print("2. Papel")
-print("3. Tijera")
-
-# El jugador escoge una opcion
-jugador = input("Escribe tu opcion: ")
-
-# La computadora escoge al azar
+# Opciones del juego
 opciones = ["piedra", "papel", "tijera"]
+
+# El jugador elige
+jugador = input("Elige piedra, papel o tijera: ").lower()
+
+# La computadora elige al azar
 computadora = random.choice(opciones)
 
 # Mostrar las elecciones
 print("Tu elegiste:", jugador)
 print("La computadora eligio:", computadora)
 
-print("Fin de la primera prueba")
+# Comparar las elecciones
+if jugador not in opciones:
+    print("Opcion no valida")
+
+elif jugador == computadora:
+    print("Es un empate")
+
+elif jugador == "piedra" and computadora == "tijera":
+    print("¡Ganaste!")
+
+elif jugador == "papel" and computadora == "piedra":
+    print("¡Ganaste!")
+
+elif jugador == "tijera" and computadora == "papel":
+    print("¡Ganaste!")
+
+else:
+    print("Perdiste")

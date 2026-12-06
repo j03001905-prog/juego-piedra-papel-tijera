@@ -5,34 +5,40 @@ import random
 
 print("Bienvenido a Piedra, Papel o Tijera")
 
-# Opciones del juego
 opciones = ["piedra", "papel", "tijera"]
 
-# El jugador elige
-jugador = input("Elige piedra, papel o tijera: ").lower()
+# Repetir el juego
+while True:
 
-# La computadora elige al azar
-computadora = random.choice(opciones)
+    jugador = input("\nElige piedra, papel o tijera: ").lower()
 
-# Mostrar las elecciones
-print("Tu elegiste:", jugador)
-print("La computadora eligio:", computadora)
+    computadora = random.choice(opciones)
 
-# Comparar las elecciones
-if jugador not in opciones:
-    print("Opcion no valida")
+    print("Tu elegiste:", jugador)
+    print("La computadora eligio:", computadora)
 
-elif jugador == computadora:
-    print("Es un empate")
+    # Comparar las elecciones
+    if jugador not in opciones:
+        print("Opcion no valida")
 
-elif jugador == "piedra" and computadora == "tijera":
-    print("¡Ganaste!")
+    elif jugador == computadora:
+        print("Es un empate")
 
-elif jugador == "papel" and computadora == "piedra":
-    print("¡Ganaste!")
+    elif jugador == "piedra" and computadora == "tijera":
+        print("¡Ganaste!")
 
-elif jugador == "tijera" and computadora == "papel":
-    print("¡Ganaste!")
+    elif jugador == "papel" and computadora == "piedra":
+        print("¡Ganaste!")
 
-else:
-    print("Perdiste")
+    elif jugador == "tijera" and computadora == "papel":
+        print("¡Ganaste!")
+
+    else:
+        print("Perdiste")
+
+    # Preguntar si quiere jugar otra vez
+    repetir = input("\n¿Quieres jugar otra vez? si/no: ").lower()
+
+    if repetir != "si":
+        print("Gracias por jugar")
+        break
